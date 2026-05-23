@@ -1,11 +1,14 @@
 import {
   View,
   Text,
-  SafeAreaView,
   TextInput,
   Pressable,
   Alert,
 } from "react-native";
+
+import {
+  SafeAreaView,
+} from "react-native-safe-area-context";
 
 import {
   Mail,

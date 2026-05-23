@@ -1,12 +1,15 @@
 import {
   View,
   Text,
-  SafeAreaView,
   FlatList,
   Pressable,
   TextInput,
   Alert,
 } from "react-native";
+
+import {
+  SafeAreaView,
+} from "react-native-safe-area-context";
 
 import { Plus } from "lucide-react-native";
 

@@ -1,10 +1,5 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
 
-import {
-  getTransactions,
-  saveTransactions,
-} from "./transactionStorage";
-
 const STORAGE_KEY = "@trips";
 
 export const getTrips = async () => {
@@ -16,7 +11,6 @@ export const getTrips = async () => {
     return data ? JSON.parse(data) : [];
   } catch (error) {
     console.log(error);
-
     return [];
   }
 };
@@ -56,8 +50,6 @@ export const deleteTrip = async (
   id: string
 ) => {
   try {
-    // DELETE TRIP
-
     const trips = await getTrips();
 
     const filteredTrips = trips.filter(
@@ -65,21 +57,6 @@ export const deleteTrip = async (
     );
 
     await saveTrips(filteredTrips);
-
-    // DELETE RELATED TRANSACTIONS
-
-    const transactions =
-      await getTransactions();
-
-    const filteredTransactions =
-      transactions.filter(
-        (item: any) =>
-          item.tripId !== id
-      );
-
-    await saveTransactions(
-      filteredTransactions
-    );
   } catch (error) {
     console.log(error);
   }
