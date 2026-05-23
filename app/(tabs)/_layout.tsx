@@ -1,33 +1,129 @@
-import { Tabs } from 'expo-router';
-import React from 'react';
+import { Tabs } from "expo-router";
 
-import { HapticTab } from '@/components/haptic-tab';
-import { IconSymbol } from '@/components/ui/icon-symbol';
-import { Colors } from '@/constants/theme';
-import { useColorScheme } from '@/hooks/use-color-scheme';
+import {
+  House,
+  Mountain,
+  History,
+  User,
+} from "lucide-react-native";
 
 export default function TabLayout() {
-  const colorScheme = useColorScheme();
-
   return (
     <Tabs
       screenOptions={{
-        tabBarActiveTintColor: Colors[colorScheme ?? 'light'].tint,
         headerShown: false,
-        tabBarButton: HapticTab,
-      }}>
+
+        tabBarActiveTintColor:
+          "#22C55E",
+
+        tabBarInactiveTintColor:
+          "#94A3B8",
+
+        tabBarStyle: {
+          backgroundColor: "#FFFFFF",
+
+          height: 85,
+
+          paddingTop: 8,
+
+          paddingBottom: 10,
+
+          borderTopWidth: 0,
+
+          elevation: 10,
+
+          shadowColor: "#000",
+
+          shadowOffset: {
+            width: 0,
+            height: -2,
+          },
+
+          shadowOpacity: 0.05,
+
+          shadowRadius: 8,
+        },
+
+        tabBarLabelStyle: {
+          fontSize: 12,
+
+          marginBottom: 4,
+        },
+      }}
+    >
+      {/* BERANDA */}
+
       <Tabs.Screen
         name="index"
         options={{
-          title: 'Home',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="house.fill" color={color} />,
+          title: "Beranda",
+
+          tabBarIcon: ({
+            color,
+            size,
+          }) => (
+            <House
+              color={color}
+              size={size}
+            />
+          ),
         }}
       />
+
+      {/* PENDAKIAN */}
+
       <Tabs.Screen
-        name="explore"
+        name="trips"
         options={{
-          title: 'Explore',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="paperplane.fill" color={color} />,
+          title: "Pendakian",
+
+          tabBarIcon: ({
+            color,
+            size,
+          }) => (
+            <Mountain
+              color={color}
+              size={size}
+            />
+          ),
+        }}
+      />
+
+      {/* RIWAYAT */}
+
+      <Tabs.Screen
+        name="history"
+        options={{
+          title: "Riwayat",
+
+          tabBarIcon: ({
+            color,
+            size,
+          }) => (
+            <History
+              color={color}
+              size={size}
+            />
+          ),
+        }}
+      />
+
+      {/* PROFIL */}
+
+      <Tabs.Screen
+        name="profile"
+        options={{
+          title: "Profil",
+
+          tabBarIcon: ({
+            color,
+            size,
+          }) => (
+            <User
+              color={color}
+              size={size}
+            />
+          ),
         }}
       />
     </Tabs>
